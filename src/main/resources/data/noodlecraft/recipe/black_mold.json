@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "#u#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:hay_block",
+    "u": "minecraft:water_bucket"
+  },
+  "group": "mold",
+  "result": {
+    "id": "noodlecraft:black_mold",
+    "count": 8
+  }
+}

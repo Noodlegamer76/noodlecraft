@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": "noodlecraft:black_mold"
+  },
+  "group": "mold",
+  "result": {
+    "id": "noodlecraft:black_mold_carpet",
+    "count": 3
+  }
+}

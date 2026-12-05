@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "noodlecraft",
+	"version": "${version}",
+	"name": "Noodlecraft",
+	"description": "Noodlecraft Additions",
+	"authors": [
+		"Noodlegamer76"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "All-Rights-Reserved",
+	"icon": "assets/noodlecraft/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.noodlegamer76.noodlecraft.Noodlecraft"
+		],
+		"client": [
+			"com.noodlegamer76.noodlecraft.client.NoodlecraftClient"
+		],
+		"fabric-datagen": [
+			"com.noodlegamer76.noodlecraft.client.datagen.ModDataGenerator"
+		]
+	},
+	"mixins": [
+		"noodlecraft.mixins.json",
+		{
+			"config": "noodlecraft.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
