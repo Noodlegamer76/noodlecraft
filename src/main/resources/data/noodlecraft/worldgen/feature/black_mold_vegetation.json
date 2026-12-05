@@ -6,6 +6,10 @@
       {
         "data": "noodlecraft:black_mold_carpet",
         "weight": 25
+      },
+      {
+        "data": "noodlecraft:white_mushroom",
+        "weight": 25
       }
     ]
   }

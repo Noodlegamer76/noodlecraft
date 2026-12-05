@@ -2,6 +2,8 @@ package com.noodlegamer76.noodlecraft;
 
 import com.noodlegamer76.noodlecraft.registries.ModBlocks;
 import com.noodlegamer76.noodlecraft.registries.ModCreativeTabs;
+import com.noodlegamer76.noodlecraft.registries.ModItems;
+import com.noodlegamer76.noodlecraft.worldgen.feature.ModFeatures;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -17,7 +19,9 @@ public class Noodlecraft implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.initialize();
-		ModCreativeTabs.Initialize();
+		ModItems.initialize();
+		ModCreativeTabs.initialize();
+		ModFeatures.initialize();
 	}
 
 	public static Identifier id(String path) {

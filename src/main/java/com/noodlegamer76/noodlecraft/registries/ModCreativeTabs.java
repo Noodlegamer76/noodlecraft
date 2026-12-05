@@ -19,10 +19,12 @@ public class ModCreativeTabs {
             .displayItems((params, output) -> {
                 output.accept(ModBlocks.BLACK_MOLD.asItem());
                 output.accept(ModBlocks.BLACK_MOLD_CARPET.asItem());
+                output.accept(ModBlocks.WHITE_MUSHROOM.asItem());
+                output.accept(ModBlocks.WHITE_MUSHROOM_BLOCK.asItem());
             })
             .build();
 
-    public static void Initialize() {
+    public static void initialize() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, NOODLECRAFT_CREATIVE_TAB_KEY, NOODLECRAFT_CREATIVE_TAB);
     }
 }

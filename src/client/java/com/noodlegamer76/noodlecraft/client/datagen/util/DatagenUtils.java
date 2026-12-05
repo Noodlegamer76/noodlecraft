@@ -57,7 +57,7 @@ public class DatagenUtils {
     }
 
     @SuppressWarnings({"deprecation", "unchecked"})
-    public static <T extends Block> List<TagKey<Block>> copyTagsTo(BlockItemId to, T from) {
+    public static <T extends Block> List<TagKey<Block>> copyBlockTagsTo(BlockItemId to, T from) {
         List<TagKey<Block>> tags = new ArrayList<>();
         Map<String, Set<String>> allTags = DatagenUtils.getTagsFrom((Class<T>) from.getClass(), (ResourceKey<T>) from.builtInRegistryHolder().key());
 
@@ -67,6 +67,25 @@ public class DatagenUtils {
             for (String tagName: tagNames) {
                 TagKey<Block> tag = TagKey.create(
                         Registries.BLOCK,
+                        Identifier.parse(Identifier.fromNamespaceAndPath(namespace, tagName).toString())
+                );
+                tags.add(tag);
+            }
+        }
+        return tags;
+    }
+
+    @SuppressWarnings({"deprecation", "unchecked"})
+    public static <T extends Item> List<TagKey<Item>> copyItemTagsTo(BlockItemId to, T from) {
+        List<TagKey<Item>> tags = new ArrayList<>();
+        Map<String, Set<String>> allTags = DatagenUtils.getTagsFrom((Class<T>) from.getClass(), (ResourceKey<T>) from.builtInRegistryHolder().key());
+
+        for (Map.Entry<String, Set<String>> tagEntries: allTags.entrySet()) {
+            String namespace = tagEntries.getKey();
+            Set<String> tagNames = tagEntries.getValue();
+            for (String tagName: tagNames) {
+                TagKey<Item> tag = TagKey.create(
+                        Registries.ITEM,
                         Identifier.parse(Identifier.fromNamespaceAndPath(namespace, tagName).toString())
                 );
                 tags.add(tag);
@@ -149,7 +168,7 @@ public class DatagenUtils {
             for (Map.Entry<String, Class<?>> pathEntry: NAMESPACES.entrySet()) {
                 String namespace = pathEntry.getKey();
                 String folder = TAG_PATHS.get(tagClass);
-                String dataPath = "data/" + namespace + "/tags/" + folder +"/";
+                String dataPath = "data/" + namespace + "/tags/" + folder + "/";
 
                 Class<?> resourceClass = NAMESPACES.get(namespace);
                 Stream<URL> path = resourceClass.getClassLoader().resources(dataPath);
